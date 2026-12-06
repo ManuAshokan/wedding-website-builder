@@ -16,13 +16,16 @@ picked. Both themes share the same content, fonts and components.
 
 ```
 app/
-  page.tsx                     providers + <Site />
+  page.tsx                     providers + <Landing />  → the "You're Invited" landing
+  invites/
+    page.tsx                   providers + <Site />     → the full wedding invitation
   content.ts                   all guest-facing copy, in ml + en
   globals.css                  Tailwind + the two palettes
   components/
     Site.tsx                   picks the theme
     ClassicInvitation.tsx      cream & gold layout
     Invitation.tsx             black & white layout
+    Landing.tsx                preloader + "You're Invited" hero + View Invitation
     ThemeProvider.tsx          theme state + localStorage
     ThemeToggle.tsx            the sun / moon button
     LanguageProvider.tsx       ml/en state + localStorage
@@ -30,6 +33,14 @@ app/
     Icons.tsx                  sun, moon and globe glyphs
     Countdown / Gallery / RsvpForm / Reveal
 ```
+
+## Landing page (`/`)
+
+The landing page lives at `/` and is an elegant invitation landing page in the
+spirit of the original design (preloader, "You're Invited", couple, wedding
+date, time and a **View Invitation** button). Clicking **View Invitation**
+routes to the full invitation at `/invites`, which plays its own hero and
+scroll-reveal animations.
 
 ## Getting started
 

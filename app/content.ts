@@ -9,7 +9,7 @@ export const languageOptions = [
 export const shared = {
   dateISO: "2026-12-12T11:55:00+05:30",
   mapUrl:
-    "https://www.google.com/maps/search/?api=1&query=Sourinandanam+Auditorium+Aryakkara+Muhamma",
+    "https://www.google.com/maps/search/?api=1&query=Gourinandanam+Auditorium+Aryakkara+Muhamma",
   phones: ["9605082114", "9446211449"],
   gallery: [
     "/images/optimized/maj00768.jpg",
@@ -118,7 +118,7 @@ export const content: Record<Language, Content> = {
     hero: {
       kicker: "വിവാഹ ക്ഷണം",
       date: "2026 ഡിസംബർ 12 · ശനി",
-      venue: "സൗരിനന്ദനം ഓഡിറ്റോറിയം, മുഹമ്മ",
+      venue: "ഗോരിനന്ദനം ഓഡിറ്റോറിയം, മുഹമ്മ",
       scroll: "താഴേക്ക്",
     },
     names: { bride: "ഗോപിക", groom: "ഹരിപ്രിയൻ" },
@@ -169,7 +169,7 @@ export const content: Record<Language, Content> = {
         {
           icon: "venue",
           label: "സ്ഥലം",
-          lines: ["സൗരിനന്ദനം ഓഡിറ്റോറിയം", "ആര്യക്കര, മുഹമ്മ"],
+          lines: ["ഗോരിനന്ദനം ഓഡിറ്റോറിയം", "ആര്യക്കര, മുഹമ്മ"],
         },
       ],
       mapCta: "മാപ്പിൽ കാണുക",
@@ -238,7 +238,7 @@ export const content: Record<Language, Content> = {
     hero: {
       kicker: "Wedding Invitation",
       date: "Saturday, 12 December 2026",
-      venue: "Sourinandanam Auditorium, Muhamma",
+      venue: "Gourinandanam Auditorium, Muhamma",
       scroll: "Scroll",
     },
     names: { bride: "Gopika", groom: "Haripriyan" },
@@ -289,7 +289,7 @@ export const content: Record<Language, Content> = {
         {
           icon: "venue",
           label: "Venue",
-          lines: ["Sourinandanam Auditorium", "Aryakkara, Muhamma"],
+          lines: ["Gourinandanam Auditorium", "Aryakkara, Muhamma"],
         },
       ],
       mapCta: "View on map",

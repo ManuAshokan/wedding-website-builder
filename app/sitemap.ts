@@ -8,5 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 1,
     },
+    {
+      url: "/invites",
+      lastModified: new Date("2026-12-12"),
+      changeFrequency: "yearly",
+      priority: 0.9,
+    },
   ];
 }

@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Viewport } from "next";
 import {
   Cormorant_Garamond,
   Great_Vibes,
@@ -26,58 +26,6 @@ const notoMalayalam = Noto_Serif_Malayalam({
   subsets: ["malayalam"],
   display: "swap",
 });
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://wedding.invites.vercel.app";
-
-const title = "Gopika & Haripriyan | Wedding Invitation";
-const description =
-  "Join us for the wedding of Gopika and Haripriyan on 12 December 2026 at Sourinandanam Auditorium, Aryakkara, Muhamma.";
-
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title,
-  description,
-  alternates: {
-    canonical: "/",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  keywords: [
-    "wedding invitation",
-    "Gopika and Haripriyan",
-    "wedding",
-    "Muhamma",
-    "Alappuzha",
-    "RSVP",
-  ],
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: "Gopika & Haripriyan",
-    title,
-    description,
-    images: [
-      {
-        url: "/images/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Gopika and Haripriyan",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/images/og.jpg"],
-  },
-  icons: {
-    icon: "/favicon.ico",
-  },
-};
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
