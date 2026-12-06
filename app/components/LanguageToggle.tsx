@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { languageOptions } from "../content";
 import { GlobeIcon } from "./Icons";
 import { useLanguage } from "./LanguageProvider";
@@ -25,10 +26,11 @@ export default function LanguageToggle({
   const label = `Switch to ${target.label}`;
 
   return (
-    <button
+    <motion.button
       type="button"
       onClick={() => setLang(target.code)}
-      aria-label={target.short}
+      whileTap={{ scale: 0.9 }}
+      aria-label={label}
       title={label}
       className={`flex h-10 shrink-0 items-center gap-1.5 border px-3 transition-colors ${
         tone === "light"
@@ -40,6 +42,6 @@ export default function LanguageToggle({
       <span className="text-[10px] uppercase tracking-[0.2em]">
         {target.short}
       </span>
-    </button>
+    </motion.button>
   );
 }

@@ -4,6 +4,7 @@ import {
   Great_Vibes,
   Noto_Serif_Malayalam,
 } from "next/font/google";
+import { MusicProvider } from "./components/MusicProvider";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -41,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
-        {children}
+        <MusicProvider>{children}</MusicProvider>
       </body>
     </html>
   );

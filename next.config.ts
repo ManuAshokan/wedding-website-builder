@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Images are pre-optimized into /public/images/optimized (see pnpm images).
+    unoptimized: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

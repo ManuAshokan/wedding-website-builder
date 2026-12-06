@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { MoonIcon, SunIcon } from "./Icons";
 import { useTheme } from "./ThemeProvider";
 
@@ -25,9 +26,10 @@ export default function ThemeToggle({
     : "Switch to the black & white theme";
 
   return (
-    <button
+    <motion.button
       type="button"
       onClick={toggleTheme}
+      whileTap={{ scale: 0.9 }}
       aria-pressed={isMono}
       aria-label={label}
       title={label}
@@ -42,6 +44,6 @@ export default function ThemeToggle({
       ) : (
         <MoonIcon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
       )}
-    </button>
+    </motion.button>
   );
 }

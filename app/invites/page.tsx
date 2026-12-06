@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MotionConfig } from "framer-motion";
 import { LanguageProvider } from "../components/LanguageProvider";
 import Site from "../components/Site";
 import { ThemeProvider } from "../components/ThemeProvider";
@@ -48,10 +49,12 @@ export const metadata: Metadata = {
 
 export default function InvitationPage() {
   return (
-    <LanguageProvider>
-      <ThemeProvider>
-        <Site />
-      </ThemeProvider>
-    </LanguageProvider>
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+        <ThemeProvider>
+          <Site />
+        </ThemeProvider>
+      </LanguageProvider>
+    </MotionConfig>
   );
 }

@@ -133,6 +133,24 @@
   animation: hero-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* G & H monogram entrance (preloader + hero script name) */
+@keyframes monogram-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82) translateY(18px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+.monogram-in {
+  animation: monogram-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes slow-zoom {
   from {
     transform: scale(1.02);
@@ -175,6 +193,7 @@
   }
 
   .hero-rise,
+  .monogram-in,
   .slow-zoom,
   .scroll-cue {
     animation: none;

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { content, fixedHeadings, shared, type Content } from "../content";
 import Countdown from "./Countdown";
 import Gallery from "./Gallery";
@@ -9,6 +10,10 @@ import ThemeToggle from "./ThemeToggle";
 import { useLanguage } from "./LanguageProvider";
 import Reveal from "./Reveal";
 import RsvpForm from "./RsvpForm";
+
+const EASE: readonly [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const HERO_DURATION = 1.2;
 
 function Ornament({
   className = "",
@@ -186,47 +191,61 @@ export default function ClassicInvitation() {
         </header>
 
         <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-32 pt-10 text-center sm:pb-24">
-          <p
-            className={`hero-rise ${kicker} text-ivory/75`}
-            style={{ animationDelay: "150ms" }}
+          <motion.p
+            className={`${kicker} text-ivory/75`}
+            initial={{ opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: HERO_DURATION, ease: EASE, delay: 0.15 }}
           >
             {t.hero.kicker}
-          </p>
+          </motion.p>
 
-          <h1
-            className={`hero-rise mt-6 font-script leading-[1.15] text-ivory [text-shadow:0_1px_2px_rgba(0,0,0,0.35),0_10px_45px_rgba(20,26,21,0.75)] ${
+          <motion.h1
+            className={`mt-6 font-script leading-[1.15] text-ivory [text-shadow:0_1px_2px_rgba(0,0,0,0.35),0_10px_45px_rgba(20,26,21,0.75)] ${
               isMalayalam
                 ? "text-5xl sm:text-7xl lg:text-8xl"
                 : "text-6xl sm:text-8xl lg:text-9xl"
             }`}
-            style={{ animationDelay: "350ms" }}
+            initial={{ opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: HERO_DURATION, ease: EASE, delay: 0.35 }}
           >
             {t.names.bride}{" "}
             <span className="mx-3 inline-block align-middle font-serif text-4xl italic text-gold-light sm:mx-5 sm:text-5xl lg:text-6xl">
               &amp;
             </span>{" "}
             {t.names.groom}
-          </h1>
+          </motion.h1>
 
-          <Ornament className="hero-rise mt-8 text-gold-light" />
-          <p
-            className={`hero-rise mt-8 text-xs text-ivory/85 sm:text-sm ${
+          <motion.div
+            initial={{ opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: HERO_DURATION, ease: EASE }}
+          >
+            <Ornament className="mt-8 text-gold-light" />
+          </motion.div>
+          <motion.p
+            className={`mt-8 text-xs text-ivory/85 sm:text-sm ${
               isMalayalam
                 ? "tracking-[0.12em]"
                 : "uppercase tracking-[0.42em]"
             }`}
-            style={{ animationDelay: "600ms" }}
+            initial={{ opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: HERO_DURATION, ease: EASE, delay: 0.6 }}
           >
             {t.hero.date}
-          </p>
-          <p
-            className={`hero-rise mt-3 text-[11px] text-ivory/55 ${
+          </motion.p>
+          <motion.p
+            className={`mt-3 text-[11px] text-ivory/55 ${
               isMalayalam ? "tracking-[0.04em]" : "uppercase tracking-[0.4em]"
             }`}
-            style={{ animationDelay: "700ms" }}
+            initial={{ opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: HERO_DURATION, ease: EASE, delay: 0.7 }}
           >
             {t.hero.venue}
-          </p>
+          </motion.p>
         </div>
 
         <div className="absolute bottom-8 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-3 sm:flex">

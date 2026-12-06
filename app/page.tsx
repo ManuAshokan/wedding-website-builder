@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MotionConfig } from "framer-motion";
 import Landing from "./components/Landing";
 import { LanguageProvider } from "./components/LanguageProvider";
 import { ThemeProvider } from "./components/ThemeProvider";
@@ -48,10 +49,12 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <LanguageProvider>
-      <ThemeProvider>
-        <Landing />
-      </ThemeProvider>
-    </LanguageProvider>
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+        <ThemeProvider>
+          <Landing />
+        </ThemeProvider>
+      </LanguageProvider>
+    </MotionConfig>
   );
 }
