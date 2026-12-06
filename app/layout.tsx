@@ -86,7 +86,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="ml"
+      lang="en"
       className={`${cormorant.variable} ${greatVibes.variable} ${notoMalayalam.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-ivory font-serif text-ink">

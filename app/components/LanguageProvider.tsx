@@ -32,14 +32,14 @@ function subscribe(onChange: () => void) {
 function getSnapshot(): Language {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    return stored === "en" || stored === "ml" ? stored : "ml";
+    return stored === "en" || stored === "ml" ? stored : "en";
   } catch {
     return "ml";
   }
 }
 
 function getServerSnapshot(): Language {
-  return "ml";
+  return "en";
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
