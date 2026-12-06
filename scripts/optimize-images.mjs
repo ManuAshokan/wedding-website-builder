@@ -5,8 +5,8 @@ import sharp from "sharp";
 const imagesDir = path.join(process.cwd(), "public", "images");
 const outputDir = path.join(imagesDir, "optimized");
 
-const MAX_EDGE = 1800;
-const QUALITY = 82;
+const MAX_EDGE = 1200;
+const QUALITY = 76;
 
 async function main() {
   await fs.mkdir(outputDir, { recursive: true });
