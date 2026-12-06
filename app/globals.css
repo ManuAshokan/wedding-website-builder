@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/*
+ * Both invites share one set of utility names (bg-forest, text-gold, …) but use
+ * different paint. The `@theme` tokens point at `--t-*` variables, and each
+ * version re-declares those inside its own scope class.
+ */
+@theme inline {
+  --color-ivory: var(--t-ivory);
+  --color-cream: var(--t-cream);
+  --color-sand: var(--t-sand);
+  --color-gold: var(--t-gold);
+  --color-gold-strong: var(--t-gold-strong);
+  --color-gold-light: var(--t-gold-light);
+  --color-forest: var(--t-forest);
+  --color-forest-deep: var(--t-forest-deep);
+  --color-ink: var(--t-ink);
+}
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-script: var(--font-great-vibes), "Brush Script MT", cursive;
+  --font-malayalam: var(--font-noto-malayalam), "Noto Serif Malayalam", serif;
+}
+
+/* Monochrome — the black & white edition. */
+:root,
+.theme-mono {
+  --t-ivory: #ffffff;
+  --t-cream: #f4f4f4;
+  --t-sand: #e5e5e5;
+  --t-gold: #111111;
+  --t-gold-strong: #111111;
+  --t-gold-light: #e5e5e5;
+  --t-forest: #111111;
+  --t-forest-deep: #000000;
+  --t-ink: #171717;
+}
+
+/* Cream & gold — the original edition. */
+.theme-classic {
+  --t-ivory: #faf7f1;
+  --t-cream: #f2e9db;
+  --t-sand: #e3d5bf;
+  --t-gold: #8a6535;
+  --t-gold-strong: #7a5728;
+  --t-gold-light: #d8bd8d;
+  --t-forest: #2f3a31;
+  --t-forest-deep: #222b24;
+  --t-ink: #2a241d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--t-ivory);
+    color: var(--t-ink);
+  }
+
+  /* Keep overscroll rubber-banding on the right paper stock. */
+  body:has(.theme-classic) {
+    background-color: #faf7f1;
+  }
+
+  ::selection {
+    background-color: var(--t-forest);
+    color: var(--t-ivory);
+  }
+}
+
+/*
+ * Malayalam uses Noto Serif Malayalam throughout. The Latin display fonts do
+ * not include Malayalam glyphs, so override them inside the Malayalam wrapper.
+ */
+.font-malayalam,
+.font-malayalam .font-serif,
+.font-malayalam .font-script {
+  font-family: var(--font-malayalam);
+}
+
+/*
+ * A few headings stay in English even in Malayalam mode, so they keep the
+ * Latin display faces instead of Noto Serif Malayalam.
+ */
+.font-malayalam .keep-serif {
+  font-family: var(--font-serif);
+}
+
+.font-malayalam .keep-script {
+  font-family: var(--font-script);
+}
+
+.font-malayalam h1,
+.font-malayalam h2,
+.font-malayalam h3,
+.font-malayalam p,
+.font-malayalam a {
+  overflow-wrap: anywhere;
+}
+
+/* Scroll-reveal animation, toggled by the <Reveal /> client component. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* Hero entrance */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+
+.slow-zoom {
+  animation: slow-zoom 22s ease-in-out infinite alternate;
+}
+
+/* Scroll cue */
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+
+.scroll-cue {
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-rise,
+  .slow-zoom,
+  .scroll-cue {
+    animation: none;
+  }
+}
