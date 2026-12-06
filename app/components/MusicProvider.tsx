@@ -90,7 +90,7 @@ function MusicToggle() {
       whileTap={{ scale: 0.9 }}
       aria-label={isPlaying ? "Pause wedding music" : "Play wedding music"}
       title={isPlaying ? "Pause music" : "Play music"}
-      className="fixed bottom-6 right-6 z-[70] flex h-12 w-12 items-center justify-center rounded-full border border-cream/30 bg-forest text-cream shadow-lg transition-colors hover:border-gold-light"
+      className="fixed bottom-6 left-6 z-[70] flex h-12 w-12 items-center justify-center rounded-full border border-cream/30 bg-forest text-cream shadow-lg transition-colors hover:border-gold-light"
     >
       {isPlaying ? (
         <PauseIcon className="h-5 w-5" />
