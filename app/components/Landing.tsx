@@ -62,8 +62,8 @@ export default function Landing() {
           loading ? "" : "pointer-events-none"
         }`}
         initial={false}
-        animate={{ opacity: reduced ? 1 : loading ? 1 : 0 }}
-        transition={{ duration: 0.7, ease: "easeInOut" }}
+        animate={{ opacity: loading ? 1 : 0 }}
+        transition={{ duration: reduced ? 0 : 0.7, ease: "easeInOut" }}
       >
         <motion.p
           className="font-script text-6xl text-forest sm:text-7xl"
@@ -82,13 +82,13 @@ export default function Landing() {
       {/* Hero */}
       <section
         id="home"
-        className="relative flex min-h-[100svh] flex-col overflow-hidden bg-cream px-6 py-24 text-center"
+        className="relative flex min-h-[100svh] flex-col overflow-hidden bg-cream px-6 py-6 text-center sm:py-24"
       >
         <motion.div
           variants={container}
           initial="hidden"
           animate="visible"
-          className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-32 pt-10 text-center sm:pb-24"
+          className="relative z-10 flex w-full min-w-0 flex-1 flex-col items-center justify-center px-6 pb-4 pt-1 text-center sm:pb-24 sm:pt-10"
         >
           <motion.p
             variants={item}
@@ -99,14 +99,14 @@ export default function Landing() {
 
           <motion.p
             variants={item}
-            className="mt-6 text-center font-serif text-xl text-ink/70"
+            className="mt-3 text-center font-serif text-xl text-ink/70 sm:mt-6"
           >
             To the wedding of
           </motion.p>
 
           <motion.div
             variants={item}
-            className="mt-10 grid w-full max-w-md grid-cols-2 gap-6"
+            className="mt-5 grid w-full max-w-[15rem] grid-cols-2 gap-6 sm:mt-10 sm:max-w-md"
           >
             <div className="relative aspect-[3/4] overflow-hidden">
               <Image
@@ -132,36 +132,38 @@ export default function Landing() {
 
           <motion.div
             variants={item}
-            className="mt-8 text-center"
+            className="mt-4 w-full text-center sm:mt-8"
           >
             <motion.h1
-              className="font-script text-5xl leading-tight text-forest sm:text-6xl"
+              className="font-script text-4xl leading-tight text-forest sm:text-6xl"
             >
               Gopika &amp; Haripriyan
             </motion.h1>
           </motion.div>
 
-          <motion.div variants={item} className="mt-8 text-center">
+          <motion.div variants={item} className="mt-4 w-full text-center sm:mt-8">
             <p className="text-gold text-[10px] uppercase tracking-[0.45em]">
               Wedding
             </p>
-            <h2 className="mt-5 font-serif text-4xl leading-tight text-forest sm:text-5xl">
+            <h2 className="mt-3 font-serif text-2xl leading-tight text-forest sm:mt-5 sm:text-5xl">
               Saturday, 12 December 2026
             </h2>
-            <p className="mt-3 font-serif text-xl text-ink/70">11:55 AM</p>
+            <p className="mt-2 font-serif text-lg text-ink/70 sm:mt-3 sm:text-xl">
+              11:55 AM
+            </p>
           </motion.div>
 
-          <motion.div variants={item} className="mt-12 text-center">
+          <motion.div variants={item} className="mt-4 w-full text-center sm:mt-12">
             <motion.button
               type="button"
               onClick={viewInvitation}
               whileHover={reduced ? undefined : { scale: 1.03 }}
               whileTap={reduced ? undefined : { scale: 0.97 }}
-              className="inline-flex items-center gap-3 border border-forest px-8 py-3 text-[10px] uppercase tracking-[0.35em] text-forest transition-colors hover:bg-forest hover:text-cream"
+              className="inline-flex items-center gap-3 border border-forest px-6 py-2.5 text-[10px] uppercase tracking-[0.35em] text-forest transition-colors hover:bg-forest hover:text-cream sm:px-8 sm:py-3"
             >
               View Invitation
             </motion.button>
-            <p className="mt-6 font-serif text-lg text-ink/60">
+            <p className="mt-3 font-serif text-sm text-ink/60 sm:mt-6 sm:text-lg">
               A love story worth celebrating — your invitation is inside
             </p>
           </motion.div>
