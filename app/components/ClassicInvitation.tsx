@@ -145,14 +145,16 @@ export default function ClassicInvitation() {
         id="home"
         className="relative flex min-h-[100svh] flex-col overflow-hidden bg-forest"
       >
-        <Image
-          src={shared.heroImage}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="slow-zoom object-cover object-center"
-        />
+        <picture>
+          <source media="(min-width: 1024px)" srcSet={shared.heroImageWide} />
+          <img
+            src={shared.heroImage}
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+            className="slow-zoom absolute inset-0 h-full w-full object-cover object-[50%_18%] lg:object-center"
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/80 via-forest-deep/40 to-forest-deep/85" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_45%,rgba(24,31,25,0.5),rgba(24,31,25,0.05)_70%)]" />
 

@@ -107,8 +107,11 @@ Change a colour once and it updates every section of that theme.
 
 ### Replacing the photos
 
-1. Add your full-resolution photos to `public/images/` (`.jpg` / `.jpeg`).
-2. Run:
+1. Put the full-resolution camera files in `images-original/` (gitignored, never
+   deployed).
+2. Choose which original fills each slot in `scripts/optimize-images.mjs`
+   (`hero.jpg`, `bride.jpg`, `groom.jpg`, `gallery-01.jpg` … `gallery-18.jpg`).
+3. Run:
 
    ```bash
    pnpm images
@@ -117,12 +120,11 @@ Change a colour once and it updates every section of that theme.
    This creates correctly oriented, web-sized copies in
    `public/images/optimized/` and a 1200×630 social preview at
    `public/images/og.jpg`.
-3. Point `heroImage`, `brideImage`, `groomImage` and `gallery` in
-   `app/content.ts` at the generated files (for example
-   `/images/optimized/my-photo.jpg`).
 
-The originals are never modified. Grayscale is applied with CSS in the black &
-white theme only, so the optimized files keep their original colour.
+The output filenames never change, so `app/content.ts` only needs editing when
+you add or remove a gallery slot. The originals are never modified. Grayscale is
+applied with CSS in the black & white theme only, so the optimized files keep
+their original colour.
 
 ## RSVP form
 
